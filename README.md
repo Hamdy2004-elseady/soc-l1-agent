@@ -55,8 +55,11 @@ Every result follows five parts:
 
 ## Install
 
-1. Put the folder anywhere, e.g. `C:\soc-l1-agent`.
-2. Double-click **`setup.bat`**. It installs Ollama, pulls the local model, and self-tests.
+1. Install Ollama once, from the official page: <https://ollama.com/download/windows>
+   (one click, no account, no card). Setup never downloads or runs an installer for you.
+2. Put this folder anywhere, e.g. `C:\soc-l1-agent`, and double-click **`setup.bat`**.
+   It checks the machine, starts Ollama, pulls the local model (about 5 GB, once) and runs a
+   self-test. It changes no Windows settings.
 3. Double-click **`run.bat`** from then on.
 
 Sysmon (recommended - it is the primary log source): download it from
@@ -184,8 +187,11 @@ the model cannot ask for a shell command, `nmap` accepts only private ranges lis
 
 ## التسطيب
 
-1. حط الفولدر في أي مكان، مثلاً `C:\soc-l1-agent`.
-2. دابل كليك على **`setup.bat`** واستنى (يسطّب Ollama، ينزّل الموديل، ويفحص النظام).
+1. نزّل Ollama مرة واحدة من الصفحة الرسمية: https://ollama.com/download/windows
+   (دوسة واحدة، بدون حساب وبدون كارت). السكربت مش بينزّل ولا بيشغّل أي مثبّت بدالك.
+2. حط الفولدر في أي مكان، مثلاً `C:\soc-l1-agent`، ودابل كليك على **`setup.bat`** واستنى.
+   بيتأكد إن Ollama شغال، وينزّل الموديل `qwen3:8b` (حوالي ٥ جيجا مرة واحدة)، ويعمل فحص للنظام.
+   مش بيغيّر أي إعداد في ويندوز.
 3. دابل كليك على **`run.bat`** كل مرة.
 
 **ملحوظة:** لو كنت مسطّب نسخة ١٤ ديسمبر القديمة، مش هتنزّل حاجة زيادة - نفس Ollama، وممكن تمسح
