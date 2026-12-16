@@ -1,0 +1,12 @@
+{
+  "title": "تنبيه Wazuh بمستوى عالي",
+  "id": "soc-l1-005",
+  "status": "stable",
+  "logsource": {"product": "wazuh"},
+  "detection": {"selection": {"RuleLevel|gt": 10}, "condition": "selection"},
+  "level": "high",
+  "description": "قواعد Wazuh بمستوى أكبر من 10 بتتعامل معاها كتنبيه يستاهل مراجعة بشرية فورًا.",
+  "fix": "افتح التنبيه في Wazuh dashboard، وابص على الـagent والـrule id، واربطه بالحدث الأصلي.",
+  "tags": ["attack.defense_evasion"],
+  "falsepositives": ["قواعد مخصصة عندك بمستوى عالي"]
+}

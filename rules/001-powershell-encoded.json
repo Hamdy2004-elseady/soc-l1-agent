@@ -1,0 +1,15 @@
+{
+  "title": "PowerShell بأمر مشفّر (encoded command)",
+  "id": "soc-l1-001",
+  "status": "experimental",
+  "logsource": {"product": "windows", "service": "sysmon"},
+  "detection": {
+    "selection": {"EventID": 1, "CommandLine|contains": ["-enc ", "-encodedcommand", "-e j", "frombase64string"]},
+    "condition": "selection"
+  },
+  "level": "high",
+  "description": "PowerShell بأمر مشفّر أشهر طريقة لتشغيل كود من غير ما يبان في الـCommandLine. مش شرط يكون هجوم، بس لازم يتفسر.",
+  "fix": "فك تشفير الأمر (CyberChef: From Base64) واقرا الكود. راجع مين شغّله ومن أنهي process.",
+  "tags": ["attack.powershell"],
+  "falsepositives": ["سكريبتات إدارة داخلية بتستخدم -EncodedCommand"]
+}

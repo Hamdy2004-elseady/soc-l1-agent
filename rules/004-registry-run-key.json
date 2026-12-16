@@ -1,0 +1,12 @@
+{
+  "title": "تعديل على Run key (تشغيل تلقائي)",
+  "id": "soc-l1-004",
+  "status": "experimental",
+  "logsource": {"product": "windows", "service": "sysmon"},
+  "detection": {"selection": {"EventID": 13, "TargetObject|contains": "\\CurrentVersion\\Run"}, "condition": "selection"},
+  "level": "medium",
+  "description": "Run key هي أسهل طريقة تخلي برنامج يشتغل مع كل دخول. كل تعديل عليها لازم يبقى معروف.",
+  "fix": "شوف الـDetails (المسار) واتأكد إنه برنامج معروف: reg query \"HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\"",
+  "tags": ["attack.registry_run_key"],
+  "falsepositives": ["تسطيب برامج شرعية", "أدوات بتحدّث نفسها"]
+}

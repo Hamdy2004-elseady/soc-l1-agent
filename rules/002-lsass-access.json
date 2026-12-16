@@ -1,0 +1,12 @@
+{
+  "title": "محاولة الوصول لـlsass.exe",
+  "id": "soc-l1-002",
+  "status": "experimental",
+  "logsource": {"product": "windows", "service": "sysmon"},
+  "detection": {"selection": {"EventID": 10, "TargetImage|endswith": "\\lsass.exe"}, "condition": "selection"},
+  "level": "critical",
+  "description": "الوصول لعملية lsass هو أول خطوة في سحب الباسوردات من الذاكرة (Mimikatz وأشباهه).",
+  "fix": "شوف الـSourceImage اللي فتح العملية. لو مش أداة EDR معروفة، اعتبرها اختراق لحد ما يثبت العكس.",
+  "tags": ["attack.credential_dumping"],
+  "falsepositives": ["أدوات الحماية نفسها", "بعض برامج النسخ الاحتياطي"]
+}

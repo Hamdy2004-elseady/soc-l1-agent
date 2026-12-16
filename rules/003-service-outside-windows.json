@@ -1,0 +1,12 @@
+{
+  "title": "خدمة جديدة بمسار خارج مجلد Windows",
+  "id": "soc-l1-003",
+  "status": "stable",
+  "logsource": {"product": "windows", "service": "windows"},
+  "detection": {"selection": {"EventID": 7045, "ImagePath|re": "^[A-Za-z]:\\\\Users|^[A-Za-z]:\\\\ProgramData|^\\\\\\\\"}, "condition": "selection"},
+  "level": "high",
+  "description": "الخدمات الشرعية بتتسطب في Program Files أو Windows. مسار في Users أو ProgramData أو UNC = persistence نموذجي.",
+  "fix": "راجع الخدمة: Get-CimInstance Win32_Service -Filter \"Name='<الاسم>'\" | Select PathName,StartName وخد hash للملف.",
+  "tags": ["attack.windows_service"],
+  "falsepositives": ["برامج صغيرة بتسطّب في ProgramData"]
+}

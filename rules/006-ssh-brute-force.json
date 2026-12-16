@@ -1,0 +1,12 @@
+{
+  "title": "محاولات SSH فاشلة متكررة",
+  "id": "soc-l1-006",
+  "status": "stable",
+  "logsource": {"product": "syslog", "service": "syslog"},
+  "detection": {"selection": {"Program": "sshd", "Message|contains": ["Failed password", "Invalid user"]}, "condition": "selection"},
+  "level": "medium",
+  "description": "سطر واحد مش مشكلة، بس التكرار على SSH معناه تخمين باسورد. القاعدة دي بتلتقط السطور، والعدّ في tools/logs.py.",
+  "fix": "احجب العنوان على الفايروول، وخلي الدخول بالمفتاح بس: PasswordAuthentication no في /etc/ssh/sshd_config",
+  "tags": ["attack.brute_force"],
+  "falsepositives": ["سكريبت داخلي بيحاول يدخل بمفتاح قديم"]
+}
