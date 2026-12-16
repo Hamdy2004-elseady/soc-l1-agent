@@ -1,0 +1,10 @@
+# تقاريرك المحلية
+reports/*
+!reports/.gitkeep
+
+# مفاتيح الـAPI - متترفعش أبدًا
+config/secrets.json
+
+# ملفات بايثون المؤقتة
+__pycache__/
+*.pyc
