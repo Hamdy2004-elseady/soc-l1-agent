@@ -1,0 +1,57 @@
+{
+  "model": "qwen3:8b",
+  "model_fallback": "qwen3:4b",
+  "ollama_host": "http://127.0.0.1:11434",
+  "num_ctx": 8192,
+  "temperature": 0.2,
+  "keep_alive": "30m",
+  "max_tool_steps": 6,
+  "explain_with_model": true,
+  "save_reports": true,
+  "language": "ar",
+  "logs": {
+    "source": "auto",
+    "fallback": "windows",
+    "rules": true,
+    "max_events": 2000
+  },
+  "pcap": {
+    "max_packets": 200000,
+    "large_transfer_mb": 10,
+    "beacon_min_packets": 10
+  },
+  "inventory": {
+    "ports": "22,23,53,80,135,139,443,445,3389,5985,8080",
+    "allow_public_targets": false
+  },
+  "threatintel": {
+    "secrets_file": "config/secrets.json",
+    "virustotal_key": "",
+    "abuseipdb_key": ""
+  },
+  "escalation": {
+    "High": "Escalate to L2 - فيه دليل قوي على نشاط مش طبيعي",
+    "Medium": "Escalate to L2 بعد ما تخلص الخطوات، أو اقفلها low priority لو مفيش تكرار",
+    "Low": "Close as low priority - راجعها لو اتكررت",
+    "Info": "Close as false positive - مفيش دليل على هجوم"
+  },
+  "providers": {
+    "order": [
+      "ollama",
+      "groq",
+      "google"
+    ],
+    "timeout_seconds": 120,
+    "local_timeout_seconds": 240,
+    "groq": {
+      "model": "openai/gpt-oss-20b",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key": ""
+    },
+    "google": {
+      "model": "gemini-2.5-flash",
+      "base_url": "https://generativelanguage.googleapis.com/v1beta",
+      "api_key": ""
+    }
+  }
+}
